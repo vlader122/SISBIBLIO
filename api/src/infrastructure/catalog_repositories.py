@@ -141,6 +141,13 @@ class SqlCopyRepository:
         ).scalars().all()
         return [self._to_domain(r) for r in rows]
 
+    def list_by_status(self, status: CopyStatus) -> list[Copy]:
+        rows = self._session.execute(
+            select(CopyModel).where(CopyModel.status == str(status))
+            .order_by(CopyModel.inventory_code)
+        ).scalars().all()
+        return [self._to_domain(r) for r in rows]
+
     def any_available(self, work_id: int) -> bool:
         return any(
             c.status == CopyStatus.AVAILABLE for c in self.list_by_work(work_id)

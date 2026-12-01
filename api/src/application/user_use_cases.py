@@ -69,3 +69,13 @@ class DeactivateUser:
             raise NotFoundError("Usuario no encontrado")
         user.active = False
         return self._users.save(user)
+
+
+class ListUsers:
+    """Listado para la pantalla de gestión de usuarios (rol bibliotecario)."""
+
+    def __init__(self, users: UserRepository) -> None:
+        self._users = users
+
+    def execute(self) -> list[User]:
+        return self._users.list_all()

@@ -2,7 +2,7 @@
 from fastapi import FastAPI
 
 from src.interfaces.error_handlers import register_error_handlers
-from src.interfaces.routers import catalog, loans, reservations, users
+from src.interfaces.routers import catalog, loans, reports, reservations, users
 
 
 def create_app() -> FastAPI:
@@ -13,6 +13,7 @@ def create_app() -> FastAPI:
     app.include_router(catalog.router)
     app.include_router(loans.router)
     app.include_router(reservations.router)
+    app.include_router(reports.router)
 
     @app.get("/health")
     def health() -> dict[str, str]:

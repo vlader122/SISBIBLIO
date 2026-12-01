@@ -53,6 +53,12 @@ class SqlUserRepository:
         ).scalar_one_or_none()
         return _to_domain(row) if row else None
 
+    def list_all(self) -> list[User]:
+        rows = self._session.execute(
+            select(UserModel).order_by(UserModel.name)
+        ).scalars().all()
+        return [_to_domain(r) for r in rows]
+
     def save(self, user: User) -> User:
         row = self._session.get(UserModel, user.id)
         if row is None:

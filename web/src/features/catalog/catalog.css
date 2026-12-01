@@ -1,0 +1,102 @@
+/* Catálogo: alta de obra en rejilla + alta de ejemplares por búsqueda de obra. */
+
+/* --- Formulario de obra: aprovecha el ancho para registrar rápido --- */
+main form.work-form {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  align-items: end;
+  gap: 14px 16px;
+}
+
+main form.work-form > label {
+  min-width: 0;
+}
+
+.work-form .span-4 { grid-column: span 4; }
+.work-form .span-3 { grid-column: span 3; }
+.work-form .span-2 { grid-column: span 2; }
+.work-form .span-1 { grid-column: span 1; }
+.work-form .span-6 { grid-column: span 6; }
+
+.work-form .form-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.work-form .form-actions button {
+  min-height: 42px;
+  padding: 9px 22px;
+  border: 1px solid #deded7;
+  border-radius: 4px;
+  background: #fff;
+  color: var(--ink);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.work-form .form-actions button[type='submit'] {
+  border-color: #292c28;
+  background: #292c28;
+  color: #fff;
+}
+
+.work-form .form-actions button[type='submit']:hover {
+  border-color: #444a43;
+  background: #444a43;
+}
+
+.work-form .form-actions button[type='button']:hover {
+  background: #f4f3ee;
+}
+
+/* --- Ejemplares: obra elegida antes de registrar el código --- */
+.copy-pick {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 16px 0 0;
+  padding: 11px 13px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--paper);
+  color: #62655f;
+  font-size: 13px;
+}
+
+.copy-pick strong {
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.copy-pick button {
+  min-height: 32px;
+  margin-left: auto;
+  padding: 5px 10px;
+  font-size: 12px;
+}
+
+.copy-meta {
+  color: #7c7f78;
+  font-size: 12px;
+}
+
+.search-hint {
+  color: #7c7f78;
+  font-size: 13px;
+}
+
+@media (max-width: 760px) {
+  main form.work-form {
+    grid-template-columns: 1fr;
+  }
+
+  .work-form .span-4,
+  .work-form .span-3,
+  .work-form .span-2,
+  .work-form .span-1,
+  .work-form .span-6 {
+    grid-column: auto;
+  }
+}

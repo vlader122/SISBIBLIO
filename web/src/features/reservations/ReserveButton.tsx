@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { ApiError, api } from '../../api/client'
+import { Toast } from '../../components/Toast'
 
 interface Props {
   workId: number
@@ -38,7 +39,11 @@ export function ReserveButton({ workId, onReserved }: Props) {
       <button onClick={handleReserve} disabled={busy}>
         Reservar
       </button>
-      {message && <p role="status">{message}</p>}
+      <Toast
+        message={message}
+        kind={message?.startsWith('No se pudo') ? 'error' : 'success'}
+        onClose={() => setMessage(null)}
+      />
     </div>
   )
 }

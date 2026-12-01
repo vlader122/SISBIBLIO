@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { ApiError, api } from '../../api/client'
+import { Toast } from '../../components/Toast'
 
 export interface Reservation {
   id: number
@@ -26,6 +27,7 @@ const STATUS_LABELS: Record<Reservation['status'], string> = {
 export function MyReservations() {
   const [reservations, setReservations] = useState<Reservation[]>([])
   const [error, setError] = useState<string | null>(null)
+  const [notice, setNotice] = useState<string | null>(null)
   const [loading, setLoading] = useState(true)
 
   async function load() {
@@ -47,6 +49,7 @@ export function MyReservations() {
   async function handleCancel(id: number) {
     try {
       await api<Reservation>(`/api/reservations/${id}/cancel`, { method: 'POST' })
+      setNotice('Reserva cancelada')
       await load()
     } catch (err) {
       if (err instanceof ApiError) setError(err.detail)
@@ -58,7 +61,8 @@ export function MyReservations() {
   return (
     <section>
       <h2>Mis reservas</h2>
-      {error && <p role="alert">{error}</p>}
+      <Toast message={error} kind="error" onClose={() => setError(null)} />
+      <Toast message={notice} onClose={() => setNotice(null)} />
       {reservations.length === 0 && <p>No tienes reservas registradas.</p>}
       <ul>
         {reservations.map((r) => (

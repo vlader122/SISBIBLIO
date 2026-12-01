@@ -2,7 +2,12 @@
 from fastapi import APIRouter, Depends, status
 from sqlalchemy.orm import Session
 
-from src.application.user_use_cases import DeactivateUser, LoginUser, RegisterUser
+from src.application.user_use_cases import (
+    DeactivateUser,
+    ListUsers,
+    LoginUser,
+    RegisterUser,
+)
 from src.domain.entities import User
 from src.infrastructure.database import get_session
 from src.infrastructure.security import JwtTokenIssuer, Pbkdf2PasswordHasher
@@ -39,6 +44,14 @@ def create_user(
         password=body.password,
     )
     return user_out(user)
+
+
+@router.get("/users", response_model=list[UserOut])
+def list_users(
+    _: User = Depends(require_bibliotecario),
+    session: Session = Depends(get_session),
+) -> list[UserOut]:
+    return [user_out(user) for user in ListUsers(SqlUserRepository(session)).execute()]
 
 
 @router.get("/users/me", response_model=UserOut)

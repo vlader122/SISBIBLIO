@@ -126,4 +126,32 @@ portal "Mis reservas"), con pruebas en `reservations.test.tsx`.
 
 ---
 
-*(Este documento se ampliará con OPAC y reportes a medida que se implementen.)*
+## OPAC (consulta pública)
+
+| Método | Ruta | Auth | Descripción |
+|---|---|---|---|
+| GET | `/api/works?q=<texto>` | — | Búsqueda pública: `{query, message, results}`; sin coincidencias, `message` = `Sin resultados para "<término>"` |
+| GET | `/api/works/{id}` | — | Detalle: obra + `copies` con estado; `available` = al menos un ejemplar `available` |
+
+El detalle refleja el estado real del ejemplar: `available`, `loaned`,
+`reserved` ("apartado") u `out_of_service`. Verificado en
+`tests/test_opac.py`; frontend en `web/src/features/opac/`.
+
+---
+
+## Reportes (solo bibliotecario)
+
+| Método | Ruta | Descripción |
+|---|---|---|
+| GET | `/api/reports/active-loans` | Préstamos activos, con filtros `user_id` y `due_before` |
+| GET | `/api/reports/due-dates?end=<fecha>` | `overdue` (vencidos) y `upcoming` (por vencer) hasta la fecha |
+| GET | `/api/reports/most-loaned?start&end` | Obras ordenadas por cantidad de préstamos en el rango |
+| GET | `/api/reports/overdue-users` | Usuarios con préstamos vencidos, ordenados por cantidad |
+
+Todos requieren `Authorization: Bearer` con rol `bibliotecario` (`403` en
+caso contrario). Verificados en `tests/test_reports.py`; frontend en
+`web/src/features/reports/`.
+
+---
+
+*(Guía de recorrido manual de punta a punta: `../README.md`.)*

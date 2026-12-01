@@ -1,6 +1,6 @@
 """Casos de uso de catalog (capa application)."""
 from src.application.ports import CopyRepository, WorkRepository
-from src.domain.entities import Copy, Work
+from src.domain.entities import Copy, CopyStatus, Work
 from src.domain.errors import NotFoundError, ValidationError
 
 
@@ -113,3 +113,20 @@ class GetWorkDetail:
         if work is None:
             raise NotFoundError("Obra no encontrada")
         return work, self._copies.list_by_work(work_id)
+
+
+class ListCopiesByStatus:
+    """Listado de ejemplares por estado con su obra, para que el
+    bibliotecario elija sin escribir IDs (pantalla de circulación)."""
+
+    def __init__(self, works: WorkRepository, copies: CopyRepository) -> None:
+        self._works = works
+        self._copies = copies
+
+    def execute(self, status: CopyStatus) -> list[tuple[Copy, Work]]:
+        result = []
+        for copy in self._copies.list_by_status(status):
+            work = self._works.get_by_id(copy.work_id)
+            if work is not None:
+                result.append((copy, work))
+        return result

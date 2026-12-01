@@ -74,6 +74,28 @@ def test_successful_loan_creates_record_and_marks_copy(client, session):
 
 # --- 4.3 Rechazos ------------------------------------------------------
 
+def test_teacher_loan_registered_normally(client, session):
+    """Spec: un docente con menos préstamos que su límite toma un ejemplar."""
+    make_user(session)
+    make_user(session, email="profe@uni.edu", role=Role.USUARIO,
+              user_type=UserType.DOCENTE)
+    biblio = login_token(client, "biblio@uni.edu", "secret123")
+    work = client.post("/api/works", json={"title": "Cálculo", "author": "Doe"},
+                       headers=auth(biblio)).json()
+    copy = client.post(f"/api/works/{work['id']}/copies",
+                       json={"inventory_code": "LIB-DOCENTE"},
+                       headers=auth(biblio)).json()
+    profe_id = client.get("/api/users/me",
+                          headers=auth(login_token(client, "profe@uni.edu", "secret123"))
+                          ).json()["id"]
+
+    response = client.post("/api/loans",
+                           json={"copy_id": copy["id"], "user_id": profe_id},
+                           headers=auth(biblio))
+
+    assert response.status_code == 201, response.text
+    assert response.json()["user_id"] == profe_id
+
 def test_loan_of_unavailable_copy_is_rejected(client, session):
     biblio, work, copy, user_id = setup_loan(client, session)
     client.post("/api/loans", json={"copy_id": copy["id"], "user_id": user_id},
@@ -83,6 +105,21 @@ def test_loan_of_unavailable_copy_is_rejected(client, session):
                         headers=auth(biblio))
     assert again.status_code == 409
     assert "no está disponible" in again.json()["detail"].lower()
+
+
+def test_loan_of_out_of_service_copy_is_rejected(client, session):
+    biblio, work, copy, user_id = setup_loan(client, session)
+    taken = client.post(
+        f"/api/copies/{copy['id']}/status",
+        json={"status": "out_of_service"},
+        headers=auth(biblio),
+    )
+    assert taken.status_code == 200
+
+    response = client.post("/api/loans", json={"copy_id": copy["id"], "user_id": user_id},
+                           headers=auth(biblio))
+    assert response.status_code == 409
+    assert "no está disponible" in response.json()["detail"].lower()
 
 
 def test_loan_rejected_when_user_at_limit(client, session):

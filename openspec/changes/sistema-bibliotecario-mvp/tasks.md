@@ -45,31 +45,33 @@
 
 ## 6. opac (backend + frontend público)
 
-- [ ] 6.1 Implementar el endpoint público de búsqueda por título, autor, materia e ISBN sin exigir token, verificando con pytest que responde sin autenticación
-- [ ] 6.2 Implementar el detalle de obra con estado de cada ejemplar (incluido "apartado") y el mensaje de sin resultados, verificando con pytest ambos casos
-- [ ] 6.3 Implementar en React la página pública de búsqueda con lista de resultados y estado de disponibilidad, verificando con una prueba de componente que una búsqueda muestra las obras devueltas
-- [ ] 6.4 Implementar en React la vista de detalle de obra, verificando con una prueba de componente que muestra editorial, año, ISBN, materias y estados de ejemplares
+- [x] 6.1 Implementar el endpoint público de búsqueda por título, autor, materia e ISBN sin exigir token, verificando con pytest que responde sin autenticación
+- [x] 6.2 Implementar el detalle de obra con estado de cada ejemplar (incluido "apartado") y el mensaje de sin resultados, verificando con pytest ambos casos
+- [x] 6.3 Implementar en React la página pública de búsqueda con lista de resultados y estado de disponibilidad, verificando con una prueba de componente que una búsqueda muestra las obras devueltas
+- [x] 6.4 Implementar en React la vista de detalle de obra, verificando con una prueba de componente que muestra editorial, año, ISBN, materias y estados de ejemplares
 
 ## 7. reports (backend + acceso)
 
-- [ ] 7.1 Implementar el endpoint de préstamos activos con filtros por usuario y vencimiento, verificando con pytest que lista ejemplar, usuario y fecha
-- [ ] 7.2 Implementar el reporte de vencidos y próximas a vencir en un rango de fechas, verificando con pytest que separa ambas secciones
-- [ ] 7.3 Implementar el reporte de material más prestado por rango de fechas ordenado, verificando con pytest el orden y el conteo
-- [ ] 7.4 Implementar el reporte de usuarios con retrasos y la restricción de rol bibliotecario, verificando con pytest que un rol "usuario" recibe 403
+- [x] 7.1 Implementar el endpoint de préstamos activos con filtros por usuario y vencimiento, verificando con pytest que lista ejemplar, usuario y fecha
+- [x] 7.2 Implementar el reporte de vencidos y próximas a vencir en un rango de fechas, verificando con pytest que separa ambas secciones
+- [x] 7.3 Implementar el reporte de material más prestado por rango de fechas ordenado, verificando con pytest el orden y el conteo
+- [x] 7.4 Implementar el reporte de usuarios con retrasos y la restricción de rol bibliotecario, verificando con pytest que un rol "usuario" recibe 403
 
 ## 8. Frontend de gestión (React)
 
-- [ ] 8.1 Implementar el shell de la app con login, guardado de sesión y navegación según rol, verificando con una prueba que un usuario sin sesión es redirigido al login
-- [ ] 8.2 Implementar las pantallas de catálogo (alta/edición de obras y ejemplares) verificando con pruebas que el formulario guarda y muestra errores de validación
-- [ ] 8.3 Implementar las pantallas de usuarios (alta, desactivación) verificando con pruebas que el bibliotecario puede crear y desactivar cuentas
-- [ ] 8.4 Implementar las pantallas de circulación (prestar, devolver, renovar) verificando con pruebas que se muestran los rechazos (límite, no disponible, vencido)
-- [ ] 8.5 Implementar la pantalla de reportes con sus filtros, verificando con pruebas que cada reporte se renderiza con los datos recibidos
+- [x] 8.1 Implementar el shell de la app con login, guardado de sesión y navegación según rol, verificando con una prueba que un usuario sin sesión es redirigido al login
+- [x] 8.2 Implementar las pantallas de catálogo (alta/edición de obras y ejemplares) verificando con pruebas que el formulario guarda y muestra errores de validación
+- [x] 8.3 Implementar las pantallas de usuarios (alta, desactivación) verificando con pruebas que el bibliotecario puede crear y desactivar cuentas
+- [x] 8.4 Implementar las pantallas de circulación (prestar, devolver, renovar) verificando con pruebas que se muestran los rechazos (límite, no disponible, vencido)
+- [x] 8.5 Implementar la pantalla de reportes con sus filtros, verificando con pruebas que cada reporte se renderiza con los datos recibidos
+- [x] 8.6 Conectar la reserva desde el OPAC: navegación al detalle de obra y botón "Reservar" cuando la obra no tiene copias disponibles, verificando con pruebas de componente
+- [x] 8.7 Mejorar la interfaz de circulación seleccionando el ejemplar disponible y el usuario por nombre (en vez de IDs manuales), verificando con pruebas
 
 ## 9. Integración y datos de demostración
 
-- [ ] 9.1 Crear el script de seed con obras, ejemplares, usuarios de cada tipo, préstamos en varios estados y reservas en estados pendiente/lista/completada, verificando que se ejecuta limpio sobre una base nueva
-- [ ] 9.2 Ejecutar la suite completa de pytest y verificar que todos los escenarios de las seis specs pasan
-- [ ] 9.3 Realizar un recorrido manual de punta a punta (login → alta de obra → préstamo → devolución → reserva → recogida → reporte → búsqueda pública) siguiendo la guía en `README.md` y verificar que cada paso se comporta según su spec
+- [x] 9.1 Crear el script de seed con obras, ejemplares, usuarios de cada tipo, préstamos en varios estados y reservas en estados pendiente/lista/completada, verificando que se ejecuta limpio sobre una base nueva
+- [x] 9.2 Ejecutar la suite completa de pytest y verificar que todos los escenarios de las seis specs pasan
+- [x] 9.3 Realizar un recorrido manual de punta a punta (login → alta de obra → préstamo → devolución → reserva → recogida → reporte → búsqueda pública) siguiendo la guía en `README.md` y verificar que cada paso se comporta según su spec
 
 ## Workflow follow-up
 

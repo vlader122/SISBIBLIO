@@ -114,6 +114,31 @@ def test_request_without_token_is_rejected(client, session):
     assert response.status_code == 401
 
 
+# --- Listado de usuarios (soporta la pantalla 8.3) -------------------
+
+def test_list_users_for_librarian(client, session):
+    make_user(session)
+    make_user(session, email="alumna@uni.edu", role=Role.USUARIO)
+    token = login_token(client, "biblio@uni.edu", "secret123")
+
+    response = client.get("/api/users", headers=auth(token))
+
+    assert response.status_code == 200
+    emails = [u["email"] for u in response.json()]
+    assert "biblio@uni.edu" in emails
+    assert "alumna@uni.edu" in emails
+    # nunca se filtra el hash de contraseña
+    assert "password_hash" not in response.json()[0]
+
+
+def test_list_users_rejected_for_role_usuario(client, session):
+    make_user(session, email="alumna@uni.edu", role=Role.USUARIO)
+    token = login_token(client, "alumna@uni.edu", "secret123")
+
+    response = client.get("/api/users", headers=auth(token))
+    assert response.status_code == 403
+
+
 # --- 2.5 Desactivación ---------------------------------------------
 
 def test_deactivate_blocks_login_and_new_loans(client, session):

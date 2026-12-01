@@ -91,6 +91,14 @@ class SqlLoanRepository:
         ).scalars().all()
         return [_to_domain(r) for r in rows]
 
+    def list_between(self, start: datetime, end: datetime) -> list[Loan]:
+        rows = self._session.execute(
+            select(LoanModel)
+            .where(LoanModel.loaned_at >= start, LoanModel.loaned_at <= end)
+            .order_by(LoanModel.loaned_at)
+        ).scalars().all()
+        return [_to_domain(r) for r in rows]
+
 
 class SqlLoanLimitsRepository:
     """Lee los límites de la tabla configurable `loan_limits`."""

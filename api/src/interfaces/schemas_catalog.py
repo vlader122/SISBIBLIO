@@ -45,12 +45,29 @@ class WorkDetailOut(WorkOut):
     copies: list[CopyOut] = Field(default_factory=list)
 
 
+class SearchResultsOut(BaseModel):
+    """Respuesta de la búsqueda pública (OPAC): incluye el término buscado
+    y un mensaje cuando no hay coincidencias (spec opac: 'Sin resultados')."""
+    query: str | None = None
+    message: str | None = None
+    results: list[WorkOut] = Field(default_factory=list)
+
+
 class CopyCreate(BaseModel):
     inventory_code: str = Field(min_length=1)
 
 
 class CopyStatusUpdate(BaseModel):
     status: str  # "available" | "out_of_service"
+
+
+class CopyWithWorkOut(BaseModel):
+    """Ejemplar con el título de su obra (selector de circulación)."""
+    id: int
+    work_id: int
+    inventory_code: str
+    status: CopyStatus
+    work_title: str
 
 
 def work_out(work: Work, available: bool | None = None) -> WorkOut:

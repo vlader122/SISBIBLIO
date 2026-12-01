@@ -11,6 +11,7 @@ from alembic import context
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from src.infrastructure.config import settings  # noqa: E402
+from src.infrastructure import models  # noqa: E402,F401  # registra las tablas en Base.metadata
 from src.infrastructure.database import Base  # noqa: E402
 
 # this is the Alembic Config object, which provides
